@@ -3,13 +3,13 @@
 import { useUserStore } from "../stores/useUserStore";
 import { useWalletStore } from "../stores/useWalletStore";
 
-export const USER_STORAGE_KEY = "remitlend-user";
-export const WALLET_STORAGE_KEY = "remitlend-wallet";
+export const USER_STORAGE_KEY = "lumenspay-user";
+export const WALLET_STORAGE_KEY = "lumenspay-wallet";
 export const LEGACY_STORAGE_KEYS = [
   "auth_token",
-  "remitlend_token",
-  "remitlend_user",
-  "remitlend_session",
+  "lumenspay_token",
+  "lumenspay_user",
+  "lumenspay_session",
 ] as const;
 
 let logoutTriggered = false;

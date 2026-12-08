@@ -18,7 +18,7 @@ export async function runScoreDecayJob(): Promise<void> {
     return;
   }
 
-  const acquired = await withAdvisoryLock('remitlend:score-decay', async () => {
+  const acquired = await withAdvisoryLock('lumenspay:score-decay', async () => {
     await runScoreDecayJobLocal();
   });
   if (acquired === undefined) return;

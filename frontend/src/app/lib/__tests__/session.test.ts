@@ -412,7 +412,7 @@ describe("session.ts", () => {
     it("migrates legacy token into current Zustand structure and removes legacy key", () => {
       const exp = Math.floor(Date.now() / 1000) + 3600;
       const validToken = `header.${btoa(JSON.stringify({ exp, sub: "u-legacy" }))}.sig`;
-      localStorage.setItem("remitlend_token", validToken);
+      localStorage.setItem("lumenspay_token", validToken);
 
       const result = migrateSessionStorage();
       expect(result.migrated).toBe(true);
@@ -420,7 +420,7 @@ describe("session.ts", () => {
       const currentStored = JSON.parse(localStorage.getItem(USER_STORAGE_KEY) || "{}");
       expect(currentStored.state.authToken).toBe(validToken);
       expect(currentStored.state.isAuthenticated).toBe(true);
-      expect(localStorage.getItem("remitlend_token")).toBeNull();
+      expect(localStorage.getItem("lumenspay_token")).toBeNull();
     });
 
     it("migrates legacy expired token correctly setting isAuthenticated to false", () => {
@@ -443,11 +443,11 @@ describe("session.ts", () => {
         version: 0,
       };
       localStorage.setItem(USER_STORAGE_KEY, JSON.stringify(existingUser));
-      localStorage.setItem("remitlend_token", "old-token");
+      localStorage.setItem("lumenspay_token", "old-token");
 
       const result = migrateSessionStorage();
       expect(result.migrated).toBe(false);
-      expect(localStorage.getItem("remitlend_token")).toBeNull();
+      expect(localStorage.getItem("lumenspay_token")).toBeNull();
 
       const preserved = JSON.parse(localStorage.getItem(USER_STORAGE_KEY) || "{}");
       expect(preserved.state.authToken).toBe("current-token");

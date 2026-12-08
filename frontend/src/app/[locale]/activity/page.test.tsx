@@ -22,7 +22,7 @@ jest.mock("next-intl", () => ({
       retry: "Retry",
       "emptyState.title": "No activity yet",
       "emptyState.description":
-        "Your transaction history will appear here once you start using RemitLend.",
+        "Your transaction history will appear here once you start using LumensPay.",
       "filters.all": "All Activity",
       "filters.loan": "Loans",
       "filters.remittance": "Remittances",
@@ -67,7 +67,7 @@ describe("ActivityPage", () => {
   it("renders activity list when data is available and wallet connected", () => {
     useWalletStore.setState({
       status: "connected",
-      address: "GREMITLENDACTIVITYTEST",
+      address: "GLUMENSPAYACTIVITYTEST",
     });
 
     // Mock the hooks to return data
@@ -109,7 +109,7 @@ describe("ActivityPage", () => {
   it("shows error state when loans fetch fails", async () => {
     useWalletStore.setState({
       status: "connected",
-      address: "GREMITLENDACTIVITYTEST",
+      address: "GLUMENSPAYACTIVITYTEST",
     });
 
     jest.mocked(useLoans).mockReturnValue({
@@ -144,7 +144,7 @@ describe("ActivityPage", () => {
   it("shows error state when remittances fetch fails", async () => {
     useWalletStore.setState({
       status: "connected",
-      address: "GREMITLENDACTIVITYTEST",
+      address: "GLUMENSPAYACTIVITYTEST",
     });
 
     jest.mocked(useLoans).mockReturnValue({
@@ -179,7 +179,7 @@ describe("ActivityPage", () => {
   it("renders empty state when no activity and no errors", () => {
     useWalletStore.setState({
       status: "connected",
-      address: "GREMITLENDACTIVITYTEST",
+      address: "GLUMENSPAYACTIVITYTEST",
     });
 
     jest.mocked(useLoans).mockReturnValue({

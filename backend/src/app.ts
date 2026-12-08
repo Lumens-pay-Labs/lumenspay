@@ -126,7 +126,7 @@ app.use(metricsMiddleware);
 app.use(pauseGuard);
 
 app.get('/', (_req: Request, res: Response) => {
-  res.send('RemitLend Backend is running');
+  res.send('LumensPay Backend is running');
 });
 
 /**

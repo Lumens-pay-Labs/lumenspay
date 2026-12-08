@@ -129,7 +129,7 @@ export default function ActivityPage() {
         ? `https://stellar.expert/explorer/public/tx/${item.txHash}`
         : "",
     }));
-    downloadCsv(`remitlend-activity-${today}.csv`, rowsToCsv(rows));
+    downloadCsv(`lumenspay-activity-${today}.csv`, rowsToCsv(rows));
   }
 
   if (!isConnected) {

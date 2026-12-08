@@ -2,9 +2,9 @@ import { buildPageMetadata, getSiteUrl } from '../metadata';
 
 describe('metadata utilities', () => {
   const originalEnv = process.env;
-  const DEFAULT_ORIGIN = `https://${'remitlend.com'}`;
-  const STAGING_ORIGIN = `https://${'staging.remitlend.com'}`;
-  const CUSTOM_ORIGIN = `https://${'app.remitlend.com'}`;
+  const DEFAULT_ORIGIN = `https://${'lumenspay.com'}`;
+  const STAGING_ORIGIN = `https://${'staging.lumenspay.com'}`;
+  const CUSTOM_ORIGIN = `https://${'app.lumenspay.com'}`;
 
   beforeEach(() => {
     jest.resetModules();
@@ -125,7 +125,7 @@ describe('metadata utilities', () => {
         locale: 'en',
         path: '/',
         title: 'Home',
-        description: 'Welcome to RemitLend',
+        description: 'Welcome to LumensPay',
       });
 
       expect(metadata.alternates?.canonical).toBe('/en/');

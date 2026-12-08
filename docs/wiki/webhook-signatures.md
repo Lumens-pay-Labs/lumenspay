@@ -1,13 +1,13 @@
 # Webhook Signature Verification
 
 Deliveries with a configured subscription secret include an
-`X-RemitLend-Signature` header. The timestamp limits how long a captured request
+`X-LumensPay-Signature` header. The timestamp limits how long a captured request
 can be replayed.
 
 ## Header format
 
 ```
-X-RemitLend-Signature: t=<unix-seconds>,v1=<hex-encoded-hmac>
+X-LumensPay-Signature: t=<unix-seconds>,v1=<hex-encoded-hmac>
 ```
 
 The HMAC-SHA256 input is the timestamp, a period, and the exact raw request body:

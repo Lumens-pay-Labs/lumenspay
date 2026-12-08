@@ -27,7 +27,7 @@ export function startLoanDueCheckCron() {
     inFlight = true;
 
     try {
-      await withAdvisoryLock('remitlend:loan-due-check', async () => {
+      await withAdvisoryLock('lumenspay:loan-due-check', async () => {
         logger.withContext().info('Running loan due check cron...');
 
         // Find loans where a repayment is due in the next 24 hours

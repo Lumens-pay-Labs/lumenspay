@@ -30,7 +30,7 @@
     },
     "disconnected": {
       "heading": "Dashboard",
-      "subheading": "Maligayang pagdating sa RemitLend. Ikonekta ang iyong wallet upang makita ang iyong portfolio.",
+      "subheading": "Maligayang pagdating sa LumensPay. Ikonekta ang iyong wallet upang makita ang iyong portfolio.",
       "walletNotConnected": "Hindi Nakakonekta ang Wallet",
       "connectPrompt": "Ikonekta ang iyong wallet upang suriin ang iyong on-chain credit score, pamahalaan ang mga aktibong posisyon, at subaybayan ang mga cross-border na remittance.",
       "connectButton": "Ikonekta ang Wallet"
@@ -53,7 +53,7 @@
     "connectWalletToViewActivity": "Ikonekta ang iyong wallet upang makita ang iyong kasaysayan ng aktibidad.",
     "emptyState": {
       "title": "Wala pang aktibidad",
-      "description": "Lalabas dito ang iyong kasaysayan ng transaksyon kapag nagsimula ka nang gumamit ng RemitLend."
+      "description": "Lalabas dito ang iyong kasaysayan ng transaksyon kapag nagsimula ka nang gumamit ng LumensPay."
     },
     "errorTitle": "Hindi ma-load ang aktibidad",
     "loansError": "Hindi ma-load ang mga loan. Pakisubukang muli.",

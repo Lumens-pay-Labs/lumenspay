@@ -1,11 +1,11 @@
 #!/bin/bash
 
-# Fuzz Testing Campaign Script for RemitLend Contracts
+# Fuzz Testing Campaign Script for LumensPay Contracts
 # This script runs comprehensive fuzz testing on all contracts
 
 set -euo pipefail
 
-echo "🔍 Starting RemitLend Fuzz Testing Campaign"
+echo "🔍 Starting LumensPay Fuzz Testing Campaign"
 echo "=========================================="
 
 # Configuration
@@ -59,7 +59,7 @@ generate_report() {
     local report_file="$REPORT_DIR/summary_$(date +%Y%m%d_%H%M%S).md"
     
     cat > "$report_file" << EOF
-# RemitLend Fuzz Testing Report
+# LumensPay Fuzz Testing Report
 
 **Date:** $(date)
 **Fuzz Time per Target:** ${FUZZ_TIME}s

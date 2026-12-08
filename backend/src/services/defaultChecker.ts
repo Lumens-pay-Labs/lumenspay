@@ -857,7 +857,7 @@ export function startDefaultCheckerScheduler(): void {
       if (inFlight) return;
       inFlight = true;
       try {
-        await withAdvisoryLock('remitlend:default-checker', () =>
+        await withAdvisoryLock('lumenspay:default-checker', () =>
           defaultChecker.checkOverdueLoans(),
         );
       } catch (error) {

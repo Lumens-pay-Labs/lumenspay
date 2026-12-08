@@ -42,7 +42,7 @@ export function PWAInstallPrompt({ onClose }: PWAInstallPromptProps) {
 
           <div className="flex-1 min-w-0">
             <h3 className="font-semibold text-gray-900 text-sm">
-              Install RemitLend
+              Install LumensPay
             </h3>
             <p className="text-xs text-gray-600 mt-1">
               Get instant access and offline support by installing our app on your device.
@@ -156,7 +156,7 @@ export function PWABanner({ className }: PWABannerProps) {
           </div>
           <div>
             <p className="text-sm font-medium text-blue-900">
-              Install RemitLend for a better experience
+              Install LumensPay for a better experience
             </p>
             <p className="text-xs text-blue-700">
               Get offline access and instant launches

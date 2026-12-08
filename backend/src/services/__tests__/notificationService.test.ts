@@ -216,7 +216,7 @@ describe('notificationService', () => {
         originalEnv[key] = process.env[key];
       }
 
-      process.env.FROM_EMAIL = 'noreply@remitlend.com';
+      process.env.FROM_EMAIL = 'noreply@lumenspay.com';
       process.env.SENDGRID_API_KEY = 'test-key';
       process.env.TWILIO_ACCOUNT_SID = 'ACtest';
       process.env.TWILIO_AUTH_TOKEN = 'test-token';
@@ -286,7 +286,7 @@ describe('notificationService', () => {
     });
 
     it('keeps admin email and in-app notifications when the webhook provider fails', async () => {
-      process.env.ADMIN_EMAIL = 'admin@remitlend.com';
+      process.env.ADMIN_EMAIL = 'admin@lumenspay.com';
       process.env.ADMIN_WALLETS = 'admin-wallet';
       const adminWebhookUrl = 'https://hooks.example.com/secret-token';
       process.env.ADMIN_WEBHOOK_URL = adminWebhookUrl;
@@ -328,7 +328,7 @@ describe('notificationService', () => {
     const originalSendGridKey = process.env.SENDGRID_API_KEY;
 
     beforeEach(() => {
-      process.env.FROM_EMAIL = 'noreply@remitlend.com';
+      process.env.FROM_EMAIL = 'noreply@lumenspay.com';
       process.env.SENDGRID_API_KEY = 'test-key';
     });
 
@@ -396,7 +396,7 @@ describe('notificationService', () => {
     });
 
     it('escapes HTML in notifyAdmins email', async () => {
-      process.env.ADMIN_EMAIL = 'admin@remitlend.com';
+      process.env.ADMIN_EMAIL = 'admin@lumenspay.com';
       delete process.env.ADMIN_WALLETS;
 
       const maliciousMessage =

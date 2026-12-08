@@ -328,7 +328,7 @@ function TransactionHistoryCard({
       };
     });
 
-    downloadCsv(`remitlend-activity-${today}.csv`, rowsToCsv(rows));
+    downloadCsv(`lumenspay-activity-${today}.csv`, rowsToCsv(rows));
   }
 
   return (

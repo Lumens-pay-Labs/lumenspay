@@ -104,12 +104,12 @@ test('resolveAdminAddress rejects an external admin up front', () => {
     assert.throws(() => resolveAdminAddress('GOTHERADMIN', deployer), /differs from the deployer key/);
 });
 
-test('upsertEnvBlock replaces the previous RemitLend block instead of appending', () => {
-    const block1 = '\n# RemitLend contracts — testnet — t1\nPOOL=A\nNFT=B';
-    const block2 = '\n# RemitLend contracts — testnet — t2\nPOOL=C\nNFT=D';
+test('upsertEnvBlock replaces the previous LumensPay block instead of appending', () => {
+    const block1 = '\n# LumensPay contracts — testnet — t1\nPOOL=A\nNFT=B';
+    const block2 = '\n# LumensPay contracts — testnet — t2\nPOOL=C\nNFT=D';
     const once = upsertEnvBlock('OTHER=1\n', block1);
     const twice = upsertEnvBlock(once, block2);
-    assert.strictEqual(twice.match(/# RemitLend contracts/g)?.length, 1);
+    assert.strictEqual(twice.match(/# LumensPay contracts/g)?.length, 1);
     assert.match(twice, /OTHER=1/);
     assert.match(twice, /POOL=C/);
     assert.doesNotMatch(twice, /POOL=A/);

@@ -1,4 +1,4 @@
-# RemitLend
+# LumensPay
 
 123
 
@@ -8,7 +8,7 @@
 [![Smart Contracts: Soroban](https://img.shields.io/badge/Smart_Contracts-Soroban-orange)](https://soroban.stellar.org/)
 [![Stellar](https://img.shields.io/badge/Stellar-Soroban-purple)](https://stellar.org)
 
-RemitLend treats remittance history as credit history. Migrant workers prove their financial reliability through monthly cross-border transfers, allowing them to receive fair loans without predatory fees. In return, lenders earn transparent yield powered by the Stellar network.
+LumensPay treats remittance history as credit history. Migrant workers prove their financial reliability through monthly cross-border transfers, allowing them to receive fair loans without predatory fees. In return, lenders earn transparent yield powered by the Stellar network.
 
 123
 
@@ -54,7 +54,7 @@ Both endpoints are gated to non-production environments (`NODE_ENV !== "producti
 
 ### Webhooks
 
-RemitLend supports real-time event notifications via webhooks. See the
+LumensPay supports real-time event notifications via webhooks. See the
 [Webhook Integration Guide](docs/webhooks.md) for details on subscribing,
 event payloads, retry semantics, circuit-breaker behavior, and HMAC signature
 verification.
@@ -82,8 +82,8 @@ verification.
 1. **Clone the repository:**
 
    ```bash
-   git clone https://github.com/LabsCrypt/remitlend.git
-   cd remitlend
+   git clone https://github.com/Lumens-pay-Labs/lumenspay.git
+   cd lumenspay
    ```
 
 2. **Configure environment:**
@@ -140,7 +140,7 @@ verification.
    CORS_ALLOWED_ORIGINS=http://localhost:3000
    PORT=3001
    NODE_ENV=development
-   DATABASE_URL=postgres://postgres:replace-with-a-strong-local-password@localhost:5432/remitlend
+   DATABASE_URL=postgres://postgres:replace-with-a-strong-local-password@localhost:5432/lumenspay
    ```
 
 4. **Apply database migrations** (creates `scores`, `loan_events`, `indexer_state`, and other tables):

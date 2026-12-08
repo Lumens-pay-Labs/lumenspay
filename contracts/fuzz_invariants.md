@@ -1,6 +1,6 @@
 # Fuzz Testing Invariants
 
-This document defines the invariants that should always hold true for each contract in the RemitLend system under the v2 share-based accounting model.
+This document defines the invariants that should always hold true for each contract in the LumensPay system under the v2 share-based accounting model.
 
 For how to set up and run the fuzz targets that check these invariants, see [FUZZING_README.md](FUZZING_README.md).
 

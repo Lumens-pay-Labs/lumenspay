@@ -212,7 +212,7 @@ describe('WebhookService', () => {
         jest.fn<(_url: string, opts: RequestInit) => Promise<{ ok: boolean; status: number }>>();
       fetchMock.mockImplementation(async (_url: string, opts: RequestInit) => {
         const hdrs = opts.headers as Record<string, string>;
-        const signatureHeader = hdrs['x-remitlend-signature'];
+        const signatureHeader = hdrs['x-lumenspay-signature'];
         expect(signatureHeader).toMatch(/^t=\d+,v1=[a-f0-9]{64}$/);
         const [, timestamp, signature] = /^t=(\d+),v1=([a-f0-9]{64})$/.exec(signatureHeader)!;
         const expectedHex = crypto
@@ -275,7 +275,7 @@ describe('WebhookService', () => {
 
       const callOpts = fetchMock.mock.calls[0]![1] as RequestInit;
       const hdrs = callOpts.headers as Record<string, string>;
-      const sigHeader = hdrs['x-remitlend-signature'];
+      const sigHeader = hdrs['x-lumenspay-signature'];
 
       expect(sigHeader).toMatch(/^t=\d+,v1=[a-f0-9]{64}$/);
 
@@ -290,7 +290,7 @@ describe('WebhookService', () => {
       expect(signature).toBe(expectedHex);
     });
 
-    it('omits X-RemitLend-Signature when no secret is configured', async () => {
+    it('omits X-LumensPay-Signature when no secret is configured', async () => {
       const fetchMock = jest.fn<(...args: unknown[]) => Promise<{ ok: boolean; status: number }>>();
       fetchMock.mockResolvedValue({ ok: true, status: 200 });
       global.fetch = fetchMock as unknown as typeof fetch;
@@ -317,7 +317,7 @@ describe('WebhookService', () => {
 
       const callOpts = fetchMock.mock.calls[0]![1] as RequestInit;
       const hdrs = callOpts.headers as Record<string, string>;
-      expect(hdrs['x-remitlend-signature']).toBeUndefined();
+      expect(hdrs['x-lumenspay-signature']).toBeUndefined();
     });
   });
 

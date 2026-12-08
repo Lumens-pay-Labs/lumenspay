@@ -1,4 +1,4 @@
-# RemitLend Deployment Scripts
+# LumensPay Deployment Scripts
 
 Automated scripts for building and deploying Soroban smart contracts.
 
@@ -49,7 +49,7 @@ The canonical deployment artifact for each contract is the optimized binary emit
 ## Multisig Governance & Target Admin API
 
 `scripts/deploy.ts` initializes `MultisigGovernance` with targets `[LendingPool, LoanManager, RemittanceNFT]`.
-Target selection must match the standard RemitLend Admin API:
+Target selection must match the standard LumensPay Admin API:
 - `propose_admin(new_admin: Address)`: Callable by current admin to propose a new administrator.
 - `accept_admin()`: Callable by the proposed administrator to claim the admin role.
 - `set_admin(new_admin: Address)`: Callable by current admin to directly transfer the admin role immediately.

@@ -307,7 +307,7 @@ export function startScoreReconciliationScheduler(): void {
 
     reconciliationInFlight = true;
     try {
-      await withAdvisoryLock('remitlend:score-reconciliation', () =>
+      await withAdvisoryLock('lumenspay:score-reconciliation', () =>
         scoreReconciliationService.reconcileActiveBorrowerScores(),
       );
     } catch (error) {

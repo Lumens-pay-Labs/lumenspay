@@ -18,7 +18,7 @@
 
 import { LEVEL_THRESHOLDS, useGamificationStore, type Achievement } from "../useGamificationStore";
 
-const STORAGE_KEY = "remitlend-gamification";
+const STORAGE_KEY = "lumenspay-gamification";
 
 const state = () => useGamificationStore.getState();
 

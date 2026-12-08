@@ -313,7 +313,7 @@ describe("csv utils", () => {
     it("downloads the exact UTF-8 payload and releases the object URL", async () => {
       const csv = rowsToCsv([{ memo: "café, =1+1 — 😀" }], ["memo"]);
 
-      downloadCsv("remitlend-activity-2026-01-02.csv", csv);
+      downloadCsv("lumenspay-activity-2026-01-02.csv", csv);
 
       expect(createObjectURL).toHaveBeenCalledTimes(1);
       const blob = createObjectURL.mock.calls[0][0] as Blob;
@@ -322,7 +322,7 @@ describe("csv utils", () => {
 
       const anchor = click.mock.contexts[0] as HTMLAnchorElement;
       expect(anchor.getAttribute("href")).toBe(objectUrl);
-      expect(anchor.download).toBe("remitlend-activity-2026-01-02.csv");
+      expect(anchor.download).toBe("lumenspay-activity-2026-01-02.csv");
       expect(document.body.contains(anchor)).toBe(false);
 
       expect(revokeObjectURL).toHaveBeenCalledTimes(1);

@@ -323,7 +323,7 @@ export const useGamificationStore = create<GamificationStore>()(
         },
       }),
       {
-        name: "remitlend-gamification",
+        name: "lumenspay-gamification",
         // Only persist durable progression and settings. Transient UI flags
         // (showLevelUpModal, pendingLevelUp, recentXPGain) must not survive a
         // reload, otherwise the level-up modal and XP animation replay on

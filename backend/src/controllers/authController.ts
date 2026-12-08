@@ -113,7 +113,7 @@ export const login = asyncHandler(async (req: Request, res: Response): Promise<v
   }
 
   const token = generateJwtToken(publicKey);
-  const cookieName = process.env.JWT_COOKIE_NAME ?? 'remitlend_jwt';
+  const cookieName = process.env.JWT_COOKIE_NAME ?? 'lumenspay_jwt';
 
   // Set secure, HTTP-only cookie to avoid leaking tokens in URL query parameters
   // for EventSource (SSE) connections.
@@ -178,7 +178,7 @@ export const logout = async (req: Request, res: Response): Promise<void> => {
     await revokeToken(req.user.jti, req.user.exp);
   }
 
-  const cookieName = process.env.JWT_COOKIE_NAME ?? 'remitlend_jwt';
+  const cookieName = process.env.JWT_COOKIE_NAME ?? 'lumenspay_jwt';
   res.clearCookie(cookieName, { path: '/' });
 
   res.status(200).json({

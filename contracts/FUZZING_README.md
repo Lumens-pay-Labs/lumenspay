@@ -1,12 +1,12 @@
-# Fuzz Testing Setup for RemitLend Contracts
+# Fuzz Testing Setup for LumensPay Contracts
 
-This document describes the comprehensive fuzz testing setup implemented for the RemitLend smart contracts.
+This document describes the comprehensive fuzz testing setup implemented for the LumensPay smart contracts.
 
 > See [fuzz_invariants.md](fuzz_invariants.md) for the full definition of the invariants each fuzz target checks.
 
 ## Overview
 
-Fuzz testing has been implemented to find edge cases and potential vulnerabilities in the RemitLend contracts that traditional unit tests might miss. The setup uses property-based testing to verify invariants across all contract operations.
+Fuzz testing has been implemented to find edge cases and potential vulnerabilities in the LumensPay contracts that traditional unit tests might miss. The setup uses property-based testing to verify invariants across all contract operations.
 
 ## Architecture
 

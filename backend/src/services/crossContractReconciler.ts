@@ -326,7 +326,7 @@ export function startCrossContractReconciler(): void {
     }
     inFlight = true;
     try {
-      await withAdvisoryLock('remitlend:cross-contract-reconciler', () =>
+      await withAdvisoryLock('lumenspay:cross-contract-reconciler', () =>
         crossContractReconciler.run(),
       );
     } catch (error) {

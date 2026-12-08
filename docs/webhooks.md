@@ -1,6 +1,6 @@
 # Webhook Integration Guide
 
-RemitLend can deliver real-time event notifications to external services via
+LumensPay can deliver real-time event notifications to external services via
 webhooks. This guide covers everything an external integrator needs to
 subscribe, receive, and verify webhook deliveries.
 
@@ -34,7 +34,7 @@ x-api-key: <your-admin-api-key>
 
 ```json
 {
-  "callbackUrl": "https://your-service.com/webhooks/remitlend",
+  "callbackUrl": "https://your-service.com/webhooks/lumenspay",
   "eventTypes": ["LoanApproved", "LoanRepaid", "LoanDefaulted"],
   "secret": "your-hmac-secret-key"
 }
@@ -54,7 +54,7 @@ x-api-key: <your-admin-api-key>
   "data": {
     "subscription": {
       "id": 1,
-      "callbackUrl": "https://your-service.com/webhooks/remitlend",
+      "callbackUrl": "https://your-service.com/webhooks/lumenspay",
       "eventTypes": ["LoanApproved", "LoanRepaid", "LoanDefaulted"],
       "isActive": true,
       "createdAt": "2026-05-28T12:00:00.000Z",
@@ -331,10 +331,10 @@ While deactivated:
 ## Verifying HMAC Signatures
 
 Deliveries with a configured subscription secret include an
-`X-RemitLend-Signature` header in this format:
+`X-LumensPay-Signature` header in this format:
 
 ```
-X-RemitLend-Signature: t=<unix-seconds>,v1=<hex-encoded-hmac>
+X-LumensPay-Signature: t=<unix-seconds>,v1=<hex-encoded-hmac>
 ```
 
 The HMAC-SHA256 digest covers `${timestamp}.${rawBody}`. Reject timestamps
@@ -385,4 +385,4 @@ per-subscription secret returned when registering the webhook. See
 
 ## Need Help?
 
-Contact the RemitLend team or open an issue on GitHub for integration support.
+Contact the LumensPay team or open an issue on GitHub for integration support.

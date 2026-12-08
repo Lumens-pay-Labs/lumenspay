@@ -8,7 +8,7 @@ interface MockBeforeInstallPromptEvent extends Event {
   userChoice: Promise<{ outcome: Outcome }>;
 }
 
-const PROMPT_TEXT = /Install RemitLend for offline access/i;
+const PROMPT_TEXT = /Install LumensPay for offline access/i;
 
 const createInstallEvent = (outcome: Outcome): MockBeforeInstallPromptEvent => {
   const event = new Event("beforeinstallprompt", {

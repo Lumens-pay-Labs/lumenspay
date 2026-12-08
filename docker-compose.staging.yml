@@ -4,7 +4,7 @@ services:
   db:
     image: postgres:16.9-alpine
     environment:
-      POSTGRES_DB: remitlend
+      POSTGRES_DB: lumenspay
       POSTGRES_USER: postgres
     volumes:
       - pgdata:/var/lib/postgresql/data
@@ -15,7 +15,7 @@ services:
     restart: unless-stopped
 
   backend:
-    image: ghcr.io/${OWNER}/remitlend-backend:${TAG}
+    image: ghcr.io/${OWNER}/lumenspay-backend:${TAG}
     env_file:
       - ./backend/.env.staging
     environment:
@@ -34,7 +34,7 @@ services:
     restart: unless-stopped
 
   frontend:
-    image: ghcr.io/${OWNER}/remitlend-frontend:${TAG}
+    image: ghcr.io/${OWNER}/lumenspay-frontend:${TAG}
     ports:
       - "3000:3000"
     environment:

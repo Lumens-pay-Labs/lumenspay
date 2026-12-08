@@ -268,8 +268,8 @@ impl GovernanceContract {
     // ── Initialization ────────────────────────────────────────────────────────
 
     /// Initialize the governance contract.
-    /// `admin`   — current RemitLend admin.
-    /// `targets` — the RemitLend contracts (LendingPool, LoanManager,
+    /// `admin`   — current LumensPay admin.
+    /// `targets` — the LumensPay contracts (LendingPool, LoanManager,
     ///             RemittanceNFT) whose admin is handed over when
     ///             finalize_admin_transfer is called. Must be non-empty.
     pub fn initialize(
@@ -605,7 +605,7 @@ impl GovernanceContract {
     ///   1. now >= executable_after   (timelock elapsed)
     ///   2. approval_count >= threshold
     ///
-    /// Calls propose_admin on every target RemitLend contract via
+    /// Calls propose_admin on every target LumensPay contract via
     /// cross-contract invocation. Each target must expose:
     ///   pub fn propose_admin(env: Env, new_admin: Address)
     /// and have this governance contract as its current admin. The new admin
@@ -648,7 +648,7 @@ impl GovernanceContract {
 
         let new_admin = pending.proposed_admin.clone();
 
-        // 1. Interactions: propose the new admin on every RemitLend protocol contract.
+        // 1. Interactions: propose the new admin on every LumensPay protocol contract.
         // If any call fails (panics/traps), the entire transaction will rollback by default in Soroban.
         // We call these FIRST to ensure the remote state changes are attempted before committing local changes.
         let propose_fn = Symbol::new(&env, "propose_admin");

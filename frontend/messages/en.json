@@ -30,7 +30,7 @@
     },
     "disconnected": {
       "heading": "Dashboard",
-      "subheading": "Welcome to RemitLend. Please connect your wallet to view your portfolio.",
+      "subheading": "Welcome to LumensPay. Please connect your wallet to view your portfolio.",
       "walletNotConnected": "Wallet Not Connected",
       "connectPrompt": "Connect your wallet to analyze your on-chain credit score, manage active positions, and track cross-border remittances.",
       "connectButton": "Connect Wallet"
@@ -53,7 +53,7 @@
     "connectWalletToViewActivity": "Connect your wallet to view your activity history.",
     "emptyState": {
       "title": "No activity yet",
-      "description": "Your transaction history will appear here once you start using RemitLend."
+      "description": "Your transaction history will appear here once you start using LumensPay."
     },
     "errorTitle": "Error loading activity",
     "loansError": "Failed to load loans. Please retry.",

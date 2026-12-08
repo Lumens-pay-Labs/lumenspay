@@ -110,7 +110,7 @@ export const useUserStore = create<UserStore>()(
         setError: (error) => set({ error, isLoading: false }, false, "user/setError"),
       }),
       {
-        name: "remitlend-user",
+        name: "lumenspay-user",
         // Issue #2301: Skip hydration to prevent SSR mismatch
         skipHydration: true,
         // Only persist the user object — not transient loading/error state

@@ -124,7 +124,7 @@ describe('jwtAuth middleware', () => {
       mockIsTokenRevoked.mockResolvedValue(false);
 
       mockRequest.headers = {
-        cookie: 'remitlend_jwt=valid-cookie-token',
+        cookie: 'lumenspay_jwt=valid-cookie-token',
       };
 
       await requireJwtAuth(mockRequest as Request, mockResponse as Response, mockNext);
@@ -204,7 +204,7 @@ describe('jwtAuth middleware', () => {
       mockIsTokenRevoked.mockResolvedValue(false);
 
       mockRequest.headers = {
-        cookie: 'remitlend_jwt=url%40encoded%2Btoken',
+        cookie: 'lumenspay_jwt=url%40encoded%2Btoken',
       };
 
       await requireJwtAuth(mockRequest as Request, mockResponse as Response, mockNext);
@@ -216,7 +216,7 @@ describe('jwtAuth middleware', () => {
     it('should return null for empty cookie value and throw 401', async () => {
       mockExtractBearerToken.mockReturnValue(null);
       mockRequest.headers = {
-        cookie: 'remitlend_jwt=  ',
+        cookie: 'lumenspay_jwt=  ',
       };
 
       await expect(() =>
@@ -257,7 +257,7 @@ describe('jwtAuth middleware', () => {
       mockVerifyJwtToken.mockReturnValue(payload);
       mockIsTokenRevoked.mockResolvedValue(false);
 
-      mockRequest.headers = { cookie: 'remitlend_jwt=valid-cookie-token' };
+      mockRequest.headers = { cookie: 'lumenspay_jwt=valid-cookie-token' };
 
       await optionalJwtAuth(mockRequest as Request, mockResponse as Response, mockNext);
 
@@ -300,7 +300,7 @@ describe('jwtAuth middleware', () => {
     it('should ignore an invalid token but still continue', async () => {
       mockExtractBearerToken.mockReturnValue(null);
       mockVerifyJwtToken.mockReturnValue(null);
-      mockRequest.headers = { cookie: 'remitlend_jwt=invalid-cookie-token' };
+      mockRequest.headers = { cookie: 'lumenspay_jwt=invalid-cookie-token' };
 
       await optionalJwtAuth(mockRequest as Request, mockResponse as Response, mockNext);
 
@@ -320,7 +320,7 @@ describe('jwtAuth middleware', () => {
       };
       mockVerifyJwtToken.mockReturnValue(payload);
       mockIsTokenRevoked.mockResolvedValue(true);
-      mockRequest.headers = { cookie: 'remitlend_jwt=revoked-cookie-token' };
+      mockRequest.headers = { cookie: 'lumenspay_jwt=revoked-cookie-token' };
 
       await optionalJwtAuth(mockRequest as Request, mockResponse as Response, mockNext);
 

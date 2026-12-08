@@ -412,7 +412,7 @@ describe("useGamificationStore", () => {
       // recentXPGain in memory, all of which must NOT be written to storage.
       useGamificationStore.getState().addXP(100);
 
-      const stored = JSON.parse(window.localStorage.getItem("remitlend-gamification") || "{}");
+      const stored = JSON.parse(window.localStorage.getItem("lumenspay-gamification") || "{}");
       const persisted = stored.state || {};
 
       // Durable progression and settings survive.
@@ -434,7 +434,7 @@ describe("useGamificationStore", () => {
       // Simulate a persisted payload written by the new partialize shape:
       // durable fields only, no transient UI flags.
       window.localStorage.setItem(
-        "remitlend-gamification",
+        "lumenspay-gamification",
         JSON.stringify({
           state: {
             level: 3,

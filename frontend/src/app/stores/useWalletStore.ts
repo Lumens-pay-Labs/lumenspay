@@ -125,7 +125,7 @@ export const useWalletStore = create<WalletStore>()(
           set({ isLoadingBalances }, false, "wallet/setLoadingBalances"),
       }),
       {
-        name: "remitlend-wallet",
+        name: "lumenspay-wallet",
         storage: createJSONStorage(() => localStorage),
         // Issue #2301: Skip hydration to prevent SSR mismatch
         skipHydration: true,

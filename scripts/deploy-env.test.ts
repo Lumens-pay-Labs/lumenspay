@@ -14,7 +14,7 @@ test('buildFrontendEnvBlock writes NEXT_PUBLIC_* contract IDs without POOL_TOKEN
     const timestamp = new Date('2026-06-27T15:00:00.000Z');
     const block = buildFrontendEnvBlock('testnet', mockContracts, timestamp);
 
-    assert.ok(block.includes('# RemitLend contracts — testnet — 2026-06-27T15:00:00.000Z'));
+    assert.ok(block.includes('# LumensPay contracts — testnet — 2026-06-27T15:00:00.000Z'));
     assert.ok(block.includes(`NEXT_PUBLIC_NFT_CONTRACT_ID=${mockContracts.nftContractId}`));
     assert.ok(block.includes(`NEXT_PUBLIC_POOL_CONTRACT_ID=${mockContracts.poolContractId}`));
     assert.ok(block.includes(`NEXT_PUBLIC_MANAGER_CONTRACT_ID=${mockContracts.managerContractId}`));
@@ -27,7 +27,7 @@ test('buildBackendEnvBlock writes exact backend contract IDs and POOL_TOKEN_ADDR
     const timestamp = new Date('2026-06-27T15:00:00.000Z');
     const block = buildBackendEnvBlock('testnet', mockContracts, timestamp);
 
-    assert.ok(block.includes('# RemitLend contracts — testnet — 2026-06-27T15:00:00.000Z'));
+    assert.ok(block.includes('# LumensPay contracts — testnet — 2026-06-27T15:00:00.000Z'));
     assert.ok(block.includes(`LOAN_MANAGER_CONTRACT_ID=${mockContracts.managerContractId}`));
     assert.ok(block.includes(`LENDING_POOL_CONTRACT_ID=${mockContracts.poolContractId}`));
     assert.ok(block.includes(`REMITTANCE_NFT_CONTRACT_ID=${mockContracts.nftContractId}`));

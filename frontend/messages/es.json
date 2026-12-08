@@ -30,7 +30,7 @@
     },
     "disconnected": {
       "heading": "Tablero",
-      "subheading": "Bienvenido a RemitLend. Por favor conecta tu billetera para ver tu portafolio.",
+      "subheading": "Bienvenido a LumensPay. Por favor conecta tu billetera para ver tu portafolio.",
       "walletNotConnected": "Billetera no conectada",
       "connectPrompt": "Conecta tu billetera para analizar tu puntuación crediticia on-chain, gestionar posiciones activas y rastrear remesas internacionales.",
       "connectButton": "Conectar billetera"
@@ -53,7 +53,7 @@
     "connectWalletToViewActivity": "Conecte su cartera para ver su historial de actividad.",
     "emptyState": {
       "title": "Aún no hay actividad",
-      "description": "Tu historial de transacciones aparecerá aquí cuando empieces a usar RemitLend."
+      "description": "Tu historial de transacciones aparecerá aquí cuando empieces a usar LumensPay."
     },
     "errorTitle": "Error al cargar la actividad",
     "loansError": "No se pudieron cargar los préstamos. Inténtalo de nuevo.",

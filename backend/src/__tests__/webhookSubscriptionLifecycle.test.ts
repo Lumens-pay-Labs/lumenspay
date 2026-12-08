@@ -263,7 +263,7 @@ describe('webhook subscription lifecycle', () => {
 
       global.fetch = jest.fn(async (_url: string, opts: RequestInit) => {
         const headers = opts.headers as Record<string, string>;
-        deliveredSignature = headers['x-remitlend-signature']!;
+        deliveredSignature = headers['x-lumenspay-signature']!;
         return { ok: true, status: 200 };
       }) as unknown as typeof fetch;
 
@@ -303,7 +303,7 @@ describe('webhook subscription lifecycle', () => {
       let deliveredSignature = '';
 
       global.fetch = jest.fn(async (_url: string, opts: RequestInit) => {
-        deliveredSignature = (opts.headers as Record<string, string>)['x-remitlend-signature']!;
+        deliveredSignature = (opts.headers as Record<string, string>)['x-lumenspay-signature']!;
         return { ok: true, status: 200 };
       }) as unknown as typeof fetch;
 

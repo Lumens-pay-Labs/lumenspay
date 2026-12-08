@@ -18,7 +18,7 @@ dotenv.config();
 const CONFIG_PATH = path.join(__dirname, 'deploy-config.json');
 const POLL_INTERVAL_MS = 2000;
 export const MAX_POLL_ATTEMPTS = 60;
-const ENV_BLOCK_HEADER = '# RemitLend contracts';
+const ENV_BLOCK_HEADER = '# LumensPay contracts';
 
 // Compute the SHA-256 hash of WASM bytes — this is the on-chain upload key.
 export function computeWasmHash(wasm: Buffer): Buffer {
@@ -83,7 +83,7 @@ export function resolveWasmPath(configuredPath: string, basePath: string = __dir
 
 // Deterministic per-contract salt so re-runs don't stomp each other's addresses.
 function contractSalt(name: string): Buffer {
-    return createHash('sha256').update(`remitlend:${name}`).digest();
+    return createHash('sha256').update(`lumenspay:${name}`).digest();
 }
 
 // Extract the newly created contract ID from transaction result metadata.
@@ -141,7 +141,7 @@ export const resolveAdminAddress = (configAdmin: string | undefined, deployerPub
     return configAdmin;
 }
 
-// Replace any previous "RemitLend contracts" block instead of appending a duplicate.
+// Replace any previous "LumensPay contracts" block instead of appending a duplicate.
 export const upsertEnvBlock = (existing: string, block: string): string => {
     const lines = existing.split(/\r?\n/);
     const kept: string[] = [];
@@ -314,7 +314,7 @@ export function buildFrontendEnvBlock(
 ): string {
     return [
         ``,
-        `# RemitLend contracts — ${network} — ${date.toISOString()}`,
+        `# LumensPay contracts — ${network} — ${date.toISOString()}`,
         `NEXT_PUBLIC_NFT_CONTRACT_ID=${contracts.nftContractId}`,
         `NEXT_PUBLIC_POOL_CONTRACT_ID=${contracts.poolContractId}`,
         `NEXT_PUBLIC_MANAGER_CONTRACT_ID=${contracts.managerContractId}`,
@@ -329,7 +329,7 @@ export function buildBackendEnvBlock(
 ): string {
     return [
         ``,
-        `# RemitLend contracts — ${network} — ${date.toISOString()}`,
+        `# LumensPay contracts — ${network} — ${date.toISOString()}`,
         `LOAN_MANAGER_CONTRACT_ID=${contracts.managerContractId}`,
         `LENDING_POOL_CONTRACT_ID=${contracts.poolContractId}`,
         `REMITTANCE_NFT_CONTRACT_ID=${contracts.nftContractId}`,
@@ -359,7 +359,7 @@ async function main() {
     const server = new Rpc.Server(config.rpcUrl);
     const passphrase = config.networkPassphrase;
 
-    console.log(`\nRemitLend deployment → ${network}`);
+    console.log(`\nLumensPay deployment → ${network}`);
     console.log(`admin : ${adminAddr}`);
     console.log(`token : ${config.token}\n`);
 
@@ -419,7 +419,7 @@ async function main() {
     //   d. LoanManager.initialize takes (nft, pool, token, admin) so both NFT and
     //      Pool addresses must be known first.
     //   e. Governance.initialize takes (admin, targets). It governs every
-    //      RemitLend protocol contract that maintains an admin role: LendingPool,
+    //      LumensPay protocol contract that maintains an admin role: LendingPool,
     //      LoanManager, and RemittanceNFT. Target selection must match the Admin API:
     //      each target exposes propose_admin(new_admin: Address), ccept_admin(),
     //      and set_admin(new_admin: Address). At deploy time, each target proposes
@@ -468,7 +468,7 @@ async function main() {
     console.log('  LendingPool.set_loan_manager(LoanManager)');
     await invoke(server, poolContractId, 'set_loan_manager', [managerContractId], account, passphrase);
 
-    // Governance — targets every RemitLend contract with an admin role.
+    // Governance — targets every LumensPay contract with an admin role.
     const governedContractIds = [poolContractId, managerContractId, nftContractId];
     console.log('  Governance.initialize(targets=LendingPool,LoanManager,RemittanceNFT)');
     await invoke(

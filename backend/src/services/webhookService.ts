@@ -263,7 +263,7 @@ function createWebhookHeaders(secret: string | undefined, body: string): Record<
     .createHmac('sha256', secret)
     .update(`${timestamp}.${body}`)
     .digest('hex');
-  headers['x-remitlend-signature'] = `t=${timestamp},v1=${signature}`;
+  headers['x-lumenspay-signature'] = `t=${timestamp},v1=${signature}`;
   return headers;
 }
 

@@ -40,7 +40,7 @@ export function startWebhookRetryProcessor(): void {
       const jobName = 'webhookRetryProcessor';
 
       try {
-        await withAdvisoryLock('remitlend:webhook-retry', async () => {
+        await withAdvisoryLock('lumenspay:webhook-retry', async () => {
           await refreshWebhookRetryQueueDepth();
           await WebhookService.processRetries();
           await refreshWebhookRetryQueueDepth();
